@@ -5,11 +5,12 @@ license: BSD-3-Clause
 author: Tony Day
 maintainer: tonyday567@gmail.com
 category: performance
-synopsis: Machina observation — pipeline metering and performance showcases
+synopsis: Machina observation and performance experiments
 description:
-  The observe package for circuits-meter. Provides pipeline-level
-  metering (Stopwatch markers), benchmark executables that demonstrate
-  the machina pattern, and integration with chart-svg for live charting.
+  Performance experiments for circuits-meter. The current perf-explore
+  target uses the unified Circuit.Meter API. Historical laboratory targets
+  remain pending explicit migration; canonical pipeline Words now lives
+  in circuits-examples.
 
 build-type: Simple
 
@@ -17,17 +18,21 @@ source-repository head
   type: git
   location: https://github.com/tonyday567/circuits-meter-machina.git
 
-executable perf-bench
-  main-is: Main.hs
+executable perf-explore
+  main-is: Explore.hs
   hs-source-dirs: app
   build-depends:
     base >=4.20 && <5,
-    circuits >=0.1 && <0.5,
     circuits-meter,
+    clock >=0.8 && <0.9,
+    containers >=0.6 && <0.9,
+    deepseq >=1.5 && <1.6,
     optparse-applicative >=0.18 && <0.20,
+    recursion-schemes >=5.2 && <5.3,
 
   default-language: GHC2024
   ghc-options:
+    -O2
     -Wall
     -Wcompat
     -rtsopts
@@ -132,23 +137,6 @@ executable stress
     base >=4.20 && <5,
     circuits >=0.1 && <0.5,
     circuits-meter,
-
-  default-language: GHC2024
-  ghc-options:
-    -Wall
-    -Wcompat
-    -rtsopts
-
-executable word
-  main-is: WordCount.hs
-  hs-source-dirs: app
-  other-modules: Word
-  build-depends:
-    base >=4.20 && <5,
-    circuits >=0.2 && <0.5,
-    circuits-meter,
-    containers >=0.6 && <0.9,
-    deepseq >=1.4 && <1.6,
 
   default-language: GHC2024
   ghc-options:
