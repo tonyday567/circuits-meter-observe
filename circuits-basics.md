@@ -1,16 +1,18 @@
 # circuits basics — timing and space for circuits components
 
+> Historical record. The `probe` executable, its registry, and its golden were removed when this package narrowed to `perf-explore` and `criterion-parity`. The measurements and source paths below describe the captured laboratory, not current build instructions.
+
 Benchmarks of `circuits` library components. All measurements: p50 quantile,
 50 runs unless noted, Apple M4 Pro, GHC 9.14.1, `circuits-meter` bracket
 (42 ns overhead).
 
 ## probe registry
 
-Every non-Ends subject below is live and registered in `probe --list`; the
-golden file carries their historical component measurements. Ground-floor and
-recursion subjects use the same 50-run length keys, with `id:3:100` retained
-for the friction-card smoke command. A different run count or length has no
-golden until it is explicitly recorded.
+Every non-Ends subject below was live and registered in `probe --list` at capture time; the
+historical golden file carried their component measurements. Ground-floor and
+recursion subjects used the same 50-run length keys, with `id:3:100` retained
+for the friction-card smoke command. A different run count or length had no
+golden until it was explicitly recorded.
 
 The four Ends probes were deliberately retired with the substrate API in
 `d25ff85`; they are not missing live subjects. The other component subjects

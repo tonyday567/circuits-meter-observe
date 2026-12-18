@@ -1,5 +1,7 @@
 # recursion core — GHC Core for the sum variants
 
+> Historical record. The `probe` target and `app/Probe.hs` were removed during the Criterion-parity narrowing. The command and source path below identify the original capture, not a current build target.
+
 Core dump from `cabal build probe --ghc-options="-ddump-simpl -dsuppress-all
 -dno-suppress-type-signatures"`, GHC 9.14.1 -O1. Source: `app/Probe.hs`.
 

@@ -1,1 +1,1 @@
-packages: . ../../haskell/circuits-meter ../../haskell/circuits ../../haskell/circuits-rel
+packages: . ../../haskell/circuits-meter ../../haskell/circuits ../../haskell/circuits-rel ../../haskell/circuits-stats ../../haskell/numhask ../../haskell/numhask-array ../../haskell/circuits-mat ../../haskell/circuits-diff ../../haskell/circuits-prob

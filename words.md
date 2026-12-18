@@ -1,7 +1,5 @@
 # words
 
-Word counting as a circuits laboratory.
+Historical record of the former word-counting circuits laboratory.
 
-This repository is a worked example for [circuits](https://github.com/tonyday567/circuits): a file-processing pipeline built from `Trace` components, with explicit Handle wiring and per-stage metering via [circuits-meter](https://github.com/tonyday567/circuits-meter).
-
-See `app/Main.hs` for the main pipeline and `examples/` for smaller recipes.
+Canonical Words now lives in `circuits-examples`. The narrowed `circuits-meter-machina` package retains only `perf-explore` and `criterion-parity`; `app/Main.hs` and the former word executable are not current package targets.

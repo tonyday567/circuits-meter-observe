@@ -5,12 +5,12 @@ license: BSD-3-Clause
 author: Tony Day
 maintainer: tonyday567@gmail.com
 category: performance
-synopsis: Machina observation and performance experiments
+synopsis: Circuit.Meter performance exploration and benchmark parity
 description:
-  Performance experiments for circuits-meter. The current perf-explore
-  target uses the unified Circuit.Meter API. Historical laboratory targets
-  remain pending explicit migration; canonical pipeline Words now lives
-  in circuits-examples.
+  Performance experiments for circuits-meter using shared workload definitions.
+  perf-explore is the primary Circuit.Meter executable; criterion-parity checks
+  deterministic results and repeated timing evidence against Criterion and
+  tasty-bench.
 
 build-type: Simple
 
@@ -21,9 +21,11 @@ source-repository head
 executable perf-explore
   main-is: Explore.hs
   hs-source-dirs: app
+  other-modules: Workload
   build-depends:
     base >=4.20 && <5,
     circuits-meter,
+    circuits-stats,
     clock >=0.8 && <0.9,
     containers >=0.6 && <0.9,
     deepseq >=1.5 && <1.6,
@@ -37,136 +39,24 @@ executable perf-explore
     -Wcompat
     -rtsopts
 
-executable circuits-meter-machina
-  main-is: Machina.hs
+executable criterion-parity
+  main-is: Parity.hs
   hs-source-dirs: app
-  build-depends:
-    base >=4.20 && <5,
-    circuits >=0.1 && <0.5,
-    circuits-meter,
-    containers >=0.6 && <0.9,
-
-  default-language: GHC2024
-  ghc-options:
-    -Wall
-    -Wcompat
-    -rtsopts
-
-executable nub
-  main-is: Nub.hs
-  hs-source-dirs: examples
+  other-modules: Workload
   build-depends:
     base >=4.20 && <5,
     circuits-meter,
-    containers >=0.6 && <0.9,
-    deepseq >=1.4 && <1.6,
+    criterion >=1.6 && <1.7,
+    criterion-measurement >=0.2 && <0.3,
+    deepseq >=1.5 && <1.6,
     optparse-applicative >=0.18 && <0.20,
+    recursion-schemes >=5.2 && <5.3,
+    tasty >=1.5 && <1.6,
+    tasty-bench >=0.3 && <0.5,
 
   default-language: GHC2024
   ghc-options:
-    -Wall
-    -Wcompat
-    -rtsopts
-
-executable probe
-  main-is: Probe.hs
-  hs-source-dirs: app
-  build-depends:
-    base >=4.20 && <5,
-    circuits >=0.1 && <0.5,
-    circuits-meter,
-    containers >=0.6 && <0.9,
-    deepseq >=1.4 && <1.6,
-    optparse-applicative >=0.18 && <0.20,
-    temporary >=1.3 && <1.5,
-
-  default-language: GHC2024
-  ghc-options:
-    -Wall
-    -Wcompat
-    -rtsopts
-
-executable laziness
-  main-is: Laziness.hs
-  hs-source-dirs: app
-  build-depends:
-    base >=4.20 && <5,
-    circuits >=0.1 && <0.5,
-    circuits-meter,
-    containers >=0.6 && <0.9,
-    deepseq >=1.4 && <1.6,
-
-  default-language: GHC2024
-  ghc-options:
-    -Wall
-    -Wcompat
-    -rtsopts
-
-executable alloc-probe
-  main-is: AllocProbe.hs
-  hs-source-dirs: app
-  build-depends:
-    base >=4.20 && <5,
-    circuits-meter,
-
-  default-language: GHC2024
-  ghc-options:
-    -Wall
-    -Wcompat
-    -rtsopts
-
-executable alloc-thunk
-  main-is: AllocThunk.hs
-  hs-source-dirs: app
-  build-depends:
-    base >=4.20 && <5,
-    circuits >=0.1 && <0.5,
-    circuits-meter,
-    deepseq >=1.4 && <1.6,
-
-  default-language: GHC2024
-  ghc-options:
-    -Wall
-    -Wcompat
-    -rtsopts
-
-executable stress
-  main-is: Stress.hs
-  hs-source-dirs: app
-  build-depends:
-    base >=4.20 && <5,
-    circuits >=0.1 && <0.5,
-    circuits-meter,
-
-  default-language: GHC2024
-  ghc-options:
-    -Wall
-    -Wcompat
-    -rtsopts
-
-executable knot-demo
-  main-is: KnotDemo.hs
-  hs-source-dirs: app
-  build-depends:
-    base >=4.20 && <5,
-    circuits >=0.1 && <0.5,
-    circuits-meter >=0.1 && <0.2,
-
-  default-language: GHC2024
-  ghc-options:
-    -Wall
-    -Wcompat
-    -rtsopts
-
-executable producer-consumer
-  main-is: producer-consumer.hs
-  hs-source-dirs: examples
-  build-depends:
-    base >=4.20 && <5,
-    circuits >=0.2 && <0.5,
-
-  default-language: GHC2024
-  ghc-options:
+    -O2
     -Wall
     -Wcompat
     -rtsopts

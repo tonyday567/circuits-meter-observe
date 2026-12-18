@@ -1,5 +1,7 @@
 # circuits-meter-observe basics
 
+> Historical record. The `probe` executable and its golden were removed when this package narrowed to `perf-explore` and `criterion-parity`. Commands and APIs below describe the captured laboratory, not current build instructions.
+
 Calibration data and ground-floor probe results. Apple M4 Pro, GHC 9.14.1,
 `CLOCK_MONOTONIC_RAW`, `circuits-meter` bracket.
 
@@ -89,7 +91,7 @@ The `scalingSummary` reports min/max ns/elem and spread. Spread > 50%
 warrants investigation. The asymptote at large n tells you the true per-unit
 cost after amortising fixed overheads.
 
-## running
+## historical running commands
 
 ```bash
 # List snippets
@@ -111,11 +113,11 @@ cabal run probe -- --snippet fold --runs 100 --quantile 0.1 --length 10000
 cabal run probe -- --snippet bracket --runs 100 --length 1
 ```
 
-Golden keys are exact `snippet:runs:length` triples. Every registered subject
-has recorded 50-run coverage at lengths 100, 500, 1000, and 5000; component
-subjects also retain their historical keys, and `id:3:100` covers the
-friction-card smoke command. Other configurations report `no golden` until
-recorded. All non-Ends subjects in `circuits-basics.md` are live; the Ends
+Golden keys were exact `snippet:runs:length` triples. Every registered subject
+had recorded 50-run coverage at lengths 100, 500, 1000, and 5000; component
+subjects also retained their historical keys, and `id:3:100` covered the
+friction-card smoke command. Other configurations reported `no golden` until
+recorded. All non-Ends subjects in `circuits-basics.md` were live; the Ends
 probes were deliberately retired in `d25ff85`.
 
 ## recursion catalog

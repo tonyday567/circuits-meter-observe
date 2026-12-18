@@ -1,5 +1,7 @@
 # card-zero ⟜ line-by-line word count, lifted to top level
 
+> Historical record. The former `word` REPL target is not part of the narrowed `perf-explore`/`criterion-parity` package; the code below is retained as a recipe rather than a current executable instruction.
+
 Copy code blocks into the repl:
 
 ```
